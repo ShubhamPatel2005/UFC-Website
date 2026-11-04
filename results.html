@@ -5,18 +5,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>UFC 250 Freedom | Fight Results</title>
+  <meta name="description" content="View UFC 250 Freedom matchups, weight classes, and fight results.">
   <link rel="stylesheet" href="styles.css">
 
-  <style>
-    .results-page .main-nav .active {
-      border-bottom: 2px solid #ffffff;
-      padding-bottom: 4px;
-    }
-  </style>
 </head>
 
 <body class="results-page">
-  <main>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <main id="main-content">
+    <h1 class="visually-hidden">Fight Results</h1>
     <section class="hero results-hero" aria-label="UFC 250 Freedom fight results banner">
       <header class="site-header">
         <a href="index.html" aria-label="UFC 250 Freedom home">
@@ -25,14 +22,14 @@
 
         <nav class="main-nav" aria-label="Main navigation">
           <a href="index.html">Home</a>
-          <a class="active" href="results.html">Results</a>
+          <a class="active" aria-current="page" href="results.html">Results</a>
           <a href="#">Info</a>
           <a href="#">Stage</a>
           <a href="#">Poll</a>
         </nav>
       </header>
 
-      <img class="hero-image" src="assets/results-hero.png"
+      <img class="hero-image" fetchpriority="high" src="assets/results-hero.png"
         alt="Justin Gaethje and Ilia Topuria with the White House and UFC 250 Freedom branding">
     </section>
 
@@ -47,152 +44,159 @@
         <div class="fighters-cell">
           <div class="fighter">
             <div class="fighter-photo">
-              <img src="assets/justin-gaethje.png" alt="Justin Gaethje">
+              <img loading="lazy" decoding="async" width="85" height="85" src="assets/justin-gaethje.png" alt="Justin Gaethje">
             </div>
             <div>Justin Gaethje</div>
           </div>
           <div class="vs">VS</div>
           <div class="fighter">
             <div class="fighter-photo">
-              <img src="assets/ilia-topuria.png" alt="Ilia Topuria">
+              <img loading="lazy" decoding="async" width="85" height="85" src="assets/ilia-topuria.png" alt="Ilia Topuria">
             </div>
             <div>Ilia Topuria</div>
           </div>
         </div>
         <div class="weight-cell">
+          <span class="mobile-label">Weight Class</span>
           <div>Lightweight</div>
           <span class="championship">CHAMPIONSHIP</span>
         </div>
-        <div class="result-cell">Justin Gaethje via KO/TKO Round 4</div>
+        <div class="result-cell"><span class="mobile-label">Result</span>Justin Gaethje via KO/TKO Round 4</div>
       </div>
 
       <div class="fight-row">
         <div class="fighters-cell">
           <div class="fighter">
             <div class="fighter-photo">
-              <img src="assets/alex-pereira.png" alt="Alex Pereira">
+              <img loading="lazy" decoding="async" width="85" height="85" src="assets/alex-pereira.png" alt="Alex Pereira">
             </div>
             <div>Alex Pereira</div>
           </div>
           <div class="vs">VS</div>
           <div class="fighter">
             <div class="fighter-photo">
-              <img src="assets/ciryl-gane.png" alt="Ciryl Gane">
+              <img loading="lazy" decoding="async" width="85" height="85" src="assets/ciryl-gane.png" alt="Ciryl Gane">
             </div>
             <div>Ciryl Gane</div>
           </div>
         </div>
         <div class="weight-cell">
+          <span class="mobile-label">Weight Class</span>
           <div>Heavyweight</div>
           <span class="championship">CHAMPIONSHIP</span>
         </div>
-        <div class="result-cell">Ciryl Gane via KO/TKO Round 2</div>
+        <div class="result-cell"><span class="mobile-label">Result</span>Ciryl Gane via KO/TKO Round 2</div>
       </div>
 
       <div class="fight-row">
         <div class="fighters-cell">
           <div class="fighter">
             <div class="fighter-photo">
-              <img src="assets/sean-omalley.png" alt="Sean O'Malley">
+              <img loading="lazy" decoding="async" width="85" height="85" src="assets/sean-omalley.png" alt="Sean O'Malley">
             </div>
             <div>Sean O’Malley</div>
           </div>
           <div class="vs">VS</div>
           <div class="fighter">
             <div class="fighter-photo">
-              <img src="assets/aiemann-zahabi.png" alt="Aiemann Zahabi">
+              <img loading="lazy" decoding="async" width="85" height="85" src="assets/aiemann-zahabi.png" alt="Aiemann Zahabi">
             </div>
             <div>Aiemann Zahabi</div>
           </div>
         </div>
-        <div class="weight-cell">Bantamweight</div>
-        <div class="result-cell">Sean O’Malley via KO/TKO Round 2</div>
+        <div class="weight-cell">
+          <span class="mobile-label">Weight Class</span>Bantamweight</div>
+        <div class="result-cell"><span class="mobile-label">Result</span>Sean O’Malley via KO/TKO Round 2</div>
       </div>
 
       <div class="fight-row">
         <div class="fighters-cell">
           <div class="fighter">
             <div class="fighter-photo">
-              <img src="assets/josh-hokit.png" alt="Josh Hokit">
+              <img loading="lazy" decoding="async" width="85" height="85" src="assets/josh-hokit.png" alt="Josh Hokit">
             </div>
             <div>Josh Hokit</div>
           </div>
           <div class="vs">VS</div>
           <div class="fighter">
             <div class="fighter-photo">
-              <img src="assets/derrick-lewis.png" alt="Derrick Lewis">
+              <img loading="lazy" decoding="async" width="85" height="85" src="assets/derrick-lewis.png" alt="Derrick Lewis">
             </div>
             <div>Derrick Lewis</div>
           </div>
         </div>
-        <div class="weight-cell">Heavyweight</div>
-        <div class="result-cell">Josh Hokit via KO/TKO Round 2</div>
+        <div class="weight-cell">
+          <span class="mobile-label">Weight Class</span>Heavyweight</div>
+        <div class="result-cell"><span class="mobile-label">Result</span>Josh Hokit via KO/TKO Round 2</div>
       </div>
 
       <div class="fight-row">
         <div class="fighters-cell">
           <div class="fighter">
             <div class="fighter-photo">
-              <img src="assets/mauricio-ruffy.png" alt="Mauricio Ruffy">
+              <img loading="lazy" decoding="async" width="85" height="85" src="assets/mauricio-ruffy.png" alt="Mauricio Ruffy">
             </div>
             <div>Mauricio Ruffy</div>
           </div>
           <div class="vs">VS</div>
           <div class="fighter">
             <div class="fighter-photo">
-              <img src="assets/michael-chandler.png" alt="Michael Chandler">
+              <img loading="lazy" decoding="async" width="85" height="85" src="assets/michael-chandler.png" alt="Michael Chandler">
             </div>
             <div>Michael Chandler</div>
           </div>
         </div>
-        <div class="weight-cell">Lightweight</div>
-        <div class="result-cell">Mauricio Ruffy via KO/TKO Round 1</div>
+        <div class="weight-cell">
+          <span class="mobile-label">Weight Class</span>Lightweight</div>
+        <div class="result-cell"><span class="mobile-label">Result</span>Mauricio Ruffy via KO/TKO Round 1</div>
       </div>
 
       <div class="fight-row">
         <div class="fighters-cell">
           <div class="fighter">
             <div class="fighter-photo">
-              <img src="assets/bo-nickal.png" alt="Bo Nickal">
+              <img loading="lazy" decoding="async" width="85" height="85" src="assets/bo-nickal.png" alt="Bo Nickal">
             </div>
             <div>Bo Nickal</div>
           </div>
           <div class="vs">VS</div>
           <div class="fighter">
             <div class="fighter-photo">
-              <img src="assets/kyle-daukaus.png" alt="Kyle Daukaus">
+              <img loading="lazy" decoding="async" width="85" height="85" src="assets/kyle-daukaus.png" alt="Kyle Daukaus">
             </div>
             <div>Kyle Daukaus</div>
           </div>
         </div>
-        <div class="weight-cell">Middleweight</div>
-        <div class="result-cell">Bo Nickal via KO/TKO Round 1</div>
+        <div class="weight-cell">
+          <span class="mobile-label">Weight Class</span>Middleweight</div>
+        <div class="result-cell"><span class="mobile-label">Result</span>Bo Nickal via KO/TKO Round 1</div>
       </div>
 
       <div class="fight-row">
         <div class="fighters-cell">
           <div class="fighter">
             <div class="fighter-photo">
-              <img src="assets/diego-lopes.png" alt="Diego Lopes">
+              <img loading="lazy" decoding="async" width="85" height="85" src="assets/diego-lopes.png" alt="Diego Lopes">
             </div>
             <div>Diego Lopes</div>
           </div>
           <div class="vs">VS</div>
           <div class="fighter">
             <div class="fighter-photo">
-              <img src="assets/steve-garcia.png" alt="Steve Garcia">
+              <img loading="lazy" decoding="async" width="85" height="85" src="assets/steve-garcia.png" alt="Steve Garcia">
             </div>
             <div>Steve Garcia</div>
           </div>
         </div>
-        <div class="weight-cell">Featherweight</div>
-        <div class="result-cell">Diego Lopes via KO/TKO Round 1</div>
+        <div class="weight-cell">
+          <span class="mobile-label">Weight Class</span>Featherweight</div>
+        <div class="result-cell"><span class="mobile-label">Result</span>Diego Lopes via KO/TKO Round 1</div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="footer-left" style = "font-weight: bold; letter-spacing: 0.5px;">© Shubham Patel</div>
+    <div class="footer-left" >© Shubham Patel</div>
 
     <div class="footer-center">
 

@@ -1,4 +1,4 @@
-/* External CSS - shared by both pages */
+/* Shared styles for the home and results pages. */
 :root {
   --black: #111111;
   --charcoal: #202020;
@@ -9,41 +9,75 @@
   --white: #ffffff;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
   background: var(--black);
   color: var(--white);
   font-family: Arial, Helvetica, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
 img {
   display: block;
   max-width: 100%;
+  height: auto;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+a { color: inherit; text-decoration: none; }
+
+a:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
 }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 20;
+  padding: 12px 16px;
+  background: var(--white);
+  color: var(--black);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus { transform: translateY(0); }
 
 .site-header {
   position: absolute;
   z-index: 10;
-  inset: 0 0 auto 0;
+  inset: 0 0 auto;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 2rem;
-  padding: 18px 42px 0;
+  gap: 1.5rem;
+  padding: 18px clamp(18px, 3vw, 42px);
+  background: linear-gradient(rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.65));
 }
+
+.site-header > a { flex: 0 1 220px; min-width: 0; }
 
 .brand {
   width: 220px;
@@ -52,101 +86,39 @@ a {
 
 .main-nav {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 42px;
-  padding-top: 20px;
+  justify-content: flex-end;
+  gap: 8px clamp(8px, 2vw, 32px);
+  min-width: 0;
+  padding-top: 12px;
   font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
-  font-size: 25px;
+  font-size: clamp(1rem, 2vw, 1.5625rem);
   letter-spacing: 0.4px;
   text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
 }
 
+/* All navigation links have at least a 44 by 44 pixel touch area. */
 .main-nav a {
-  transition: opacity 0.2s ease;
-}
-
-.main-nav a:hover {
-  opacity: 0.7;
-}
-
-.hero {
-  position: relative;
-  width: 100%;
-  overflow: hidden;
-}
-
-.hero img.hero-image { 
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-.site-footer {
-  min-height: 140px;
-  background: var(--footer);
-  color: #111;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: 20px;
-  padding: 24px 28px;
-  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
-  font-size: 20px;
-}
-
-.footer-left {
-  justify-self: start;
-}
-
-.footer-center {
-  justify-self: center;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-
-.social-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
-  border: 3px solid #111;
-  border-radius: 9px;
-  font-family: Arial, Helvetica, sans-serif;
-  font-weight: 900;
-  font-size: 20px;
-  line-height: 1;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px;
+  border-bottom: 2px solid transparent;
 }
 
-.social-badge.round {
-  border-radius: 50%;
-}
+.main-nav a.active { border-bottom-color: var(--white); }
+.main-nav a:hover { background: rgba(255, 255, 255, 0.15); }
 
-.social-badge.video {
-  width: 46px;
-  border-radius: 9px;
-  background: #111;
-  color: var(--footer);
-  font-size: 16px;
-}
+.hero { position: relative; width: 100%; }
+.hero .hero-image { width: 100%; height: auto; }
 
-.ufc-link {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.footer-right {
-  justify-self: end;
-}
-
-/* HOME PAGE */
-.home-page .home-hero {
-  height: auto;
-  background: #05070d;
-}
+/* Natural image height preserves the complete banner at every width. */
+.home-page .home-hero,
+.results-page { background: #05070d; }
+.results-page .results-hero { background: var(--black); }
 
 .home-page .home-hero::after {
   content: "";
@@ -156,34 +128,78 @@ a {
   background: linear-gradient(to bottom, rgba(0,0,0,.15), transparent 22%, transparent 82%, rgba(0,0,0,.22));
 }
 
-/* RESULTS PAGE */
-.results-page {
-  background: #05070d;
+.site-footer {
+  min-height: 140px;
+  background: var(--footer);
+  color: var(--white);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+  padding: 24px 28px;
+  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  font-size: 1.25rem;
 }
 
-.results-page .results-hero {
-  height: auto;
-  background: #111;
+.footer-left { justify-self: start; font-weight: bold; letter-spacing: 0.5px; }
+.footer-right { justify-self: end; }
+
+.footer-center {
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
 }
 
-.results-table {
-  background: #dcdcdc;
-  color: #111;
+.footer-center a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
 }
+
+.social-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 3px solid currentColor;
+  border-radius: 9px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 900;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.social-badge.round { border-radius: 50%; }
+.social-badge.video {
+  width: 46px;
+  background: var(--white);
+  color: var(--footer);
+  border-color: var(--white);
+  font-size: 1rem;
+}
+
+.ufc-link { text-decoration: underline; text-underline-offset: 4px; }
+
+.results-table { background: #dcdcdc; color: #111; }
 
 .results-heading,
 .fight-row {
   display: grid;
-  grid-template-columns: 36% 22% 42%;
+  grid-template-columns: minmax(0, 36fr) minmax(0, 22fr) minmax(0, 42fr);
 }
 
 .results-heading {
   min-height: 58px;
   align-items: center;
-  padding: 0;
   border-bottom: 5px solid #222;
   font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
-  font-size: 22px;
+  font-size: 1.375rem;
   text-align: center;
 }
 
@@ -193,35 +209,31 @@ a {
   border-bottom: 8px solid #222;
 }
 
-.fighters-cell,
-.weight-cell,
-.result-cell {
-  display: flex;
-  align-items: center;
-}
+.fight-row > * { min-width: 0; }
 
+/* Flexible tracks allow names and photos to fit without clipping. */
 .fighters-cell {
   display: grid;
-  grid-template-columns: 120px 50px 120px;
+  grid-template-columns: minmax(0, 120px) auto minmax(0, 120px);
   justify-content: center;
   align-items: center;
-  column-gap: 10px;
-  padding: 15px;
+  gap: clamp(6px, 1vw, 10px);
+  padding: 16px;
 }
 
 .fighter {
-  width: 120px;
+  min-width: 0;
   text-align: center;
   font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
-  font-size: 18px;
+  font-size: 1.125rem;
 }
 
 .fighter-photo {
-  width: 85px;
-  height: 85px;
+  width: min(85px, 100%);
+  aspect-ratio: 1;
   overflow: hidden;
-  margin: 0 auto;
-  background: white;
+  margin: 0 auto 8px;
+  background: var(--white);
 }
 
 .fighter-photo img {
@@ -229,145 +241,78 @@ a {
   height: 100%;
   object-fit: cover;
   object-position: center;
-  display: block;
 }
 
-.fighter-name { 
-  margin-top: 8px; 
-  text-align: center; 
-  width: 100%;
-  min-height: 22px;
-}
+.fighter-name { margin-top: 8px; text-align: center; width: 100%; }
+.vs { text-align: center; font-weight: bold; font-size: 1.5rem; }
 
-.vs {
-    text-align: center;
-    font-weight: bold;
-    font-size: 28px;
-}
-
-.weight-cell {
+.weight-cell,
+.result-cell {
+  display: flex;
   flex-direction: column;
+  align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 8px 12px;
+  padding: 12px 16px;
   font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
-  font-size: 20px;
+  font-size: clamp(1rem, 1.7vw, 1.3125rem);
 }
 
 .championship {
   display: inline-block;
+  max-width: 100%;
   margin-top: 8px;
-  padding: 6px 11px;
+  padding: 6px 10px;
   border-radius: 14px;
   background: var(--gold);
-  font-size: 17px;
-  line-height: 1;
+  font-size: 1rem;
+  line-height: 1.4;
 }
 
-.result-cell {
-  justify-content: center;
-  text-align: center;
-  padding: 12px 20px;
-  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
-  font-size: 21px;
-  text-transform: uppercase;
-}
+.result-cell { text-transform: uppercase; }
+.mobile-label { display: none; }
 
+/* Tablets and phones: put the header above the banner and stack results. */
 @media (max-width: 900px) {
   .site-header {
-    padding: 14px 18px 0;
+    position: relative;
+    align-items: center;
+    padding: 14px 18px;
+    background: var(--black);
   }
 
-  .brand {
-    width: 150px;
+  .site-header > a { flex-basis: 150px; }
+  .brand { width: 150px; }
+  .main-nav { padding-top: 0; gap: 8px; font-size: 1.125rem; }
+  .results-heading { display: none; }
+  .fight-row { grid-template-columns: minmax(0, 1fr); padding: 8px 0; }
+  .fighters-cell { grid-template-columns: minmax(0, 120px) auto minmax(0, 120px); }
+  .weight-cell { padding-top: 0; font-size: 1.125rem; }
+  .result-cell { padding: 8px 16px 16px; font-size: 1.125rem; }
+  .mobile-label {
+    display: block;
+    margin-bottom: 4px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.875rem;
+    font-weight: bold;
+    text-transform: none;
   }
 
-  .main-nav {
-    gap: 18px;
-    font-size: 19px;
-    padding-top: 13px;
-  }
-
-  .home-page .home-hero {
-    height: 650px;
-  }
-
-  .results-page .results-hero {
-    height: 400px;
-  }
-
-  .results-heading,
-  .fight-row {
-    display: grid;
-    grid-template-columns: 36% 22% 42%;
-  }
-
-  .result-cell,
-  .weight-cell {
-    font-size: 16px;
-  }
+  .site-footer { grid-template-columns: minmax(0, 1fr); text-align: center; }
+  .footer-left, .footer-center, .footer-right { justify-self: center; }
+  .footer-right:empty { display: none; }
 }
 
-@media (max-width: 650px) {
-  .site-header {
-    position: relative;
-    background: #111;
-    align-items: center;
-    padding: 10px 14px;
-  }
+/* Small phones: logo and navigation occupy separate, flexible rows. */
+@media (max-width: 600px) {
+  .site-header { flex-direction: column; gap: 8px; padding: 12px; }
+  .site-header > a { flex: 0 1 auto; }
+  .brand { width: 140px; }
+  .main-nav { width: 100%; justify-content: center; gap: 6px; font-size: 1rem; }
+  .main-nav a { padding: 8px 6px; }
+  .site-footer { padding: 24px 16px; font-size: 1.125rem; }
+}
 
-  .brand {
-    width: 115px;
-  }
-
-  .main-nav {
-    gap: 10px;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    padding-top: 0;
-    font-size: 16px;
-  }
-
-  .home-page .home-hero {
-    height: 450px;
-  }
-
-  .results-page .results-hero {
-    height: 250px;
-  }
-
-  .results-heading {
-    display: none;
-  }
-
-  .fight-row {
-    grid-template-columns: 1fr;
-    border-bottom-width: 8px;
-  }
-
-  .fighters-cell,
-  .weight-cell,
-  .result-cell {
-    justify-content: center;
-  }
-
-  .weight-cell {
-    padding-top: 0;
-  }
-
-  .result-cell {
-    padding-top: 4px;
-    padding-bottom: 16px;
-  }
-
-  .site-footer {
-    grid-template-columns: 1fr;
-    text-align: center;
-  }
-
-  .footer-left,
-  .footer-center,
-  .footer-right {
-    justify-self: center;
-  }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
