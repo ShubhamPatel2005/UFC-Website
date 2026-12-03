@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Vote for your favorite matchup, fighter, and moment in the UFC 250 Freedom concept, and share your feedback.">
+  <meta name="author" content="Shubham Patel">
+  <meta name="theme-color" content="#202020">
+  <title>UFC 250 Freedom | Fan Poll</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="pages.css">
+  <script src="poll-config.js" defer></script>
+  <script src="poll.js" defer></script>
+</head>
+<body class="content-page poll-page">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header"><a class="brand-link" href="index.html" aria-label="UFC 250 Freedom home"><span class="logo-sprite" aria-hidden="true"></span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="results.html">Results</a>
+        <a href="info.html">Info</a>
+        <a href="stage.html">Stage</a>
+        <a class="active" aria-current="page" href="poll.html">Poll</a>
+    </nav>
+  </header>
+  <main id="main-content" tabindex="-1">
+    <div class="poll-visual" role="img" aria-label="Prototype of the outdoor White House fight venue in daylight"></div>
+    <div class="poll-wrap">
+      <h1>UFC Freedom 250 Poll</h1>
+      <p id="poll-intro">Tell us your favorites from the concept fight card. All fields are required.</p>
+      <p id="storage-note" class="form-note">JavaScript is needed to validate and save this poll.</p>
+      <noscript><p>Please enable JavaScript to use this poll. No response has been saved.</p></noscript>
+      <form id="event-poll" aria-describedby="poll-intro storage-note">
+        <div class="poll-field" id="fight-group">
+          <label for="favorite-fight">What was your favorite fight of the night?</label>
+          <select id="favorite-fight" name="favoriteFight" required aria-describedby="fight-error">
+            <option value="">Select a fight…</option>
+            <option value="Justin Gaethje vs Ilia Topuria">Justin Gaethje vs Ilia Topuria</option>
+            <option value="Alex Pereira vs Ciryl Gane">Alex Pereira vs Ciryl Gane</option>
+            <option value="Sean O’Malley vs Aiemann Zahabi">Sean O’Malley vs Aiemann Zahabi</option>
+            <option value="Josh Hokit vs Derrick Lewis">Josh Hokit vs Derrick Lewis</option>
+            <option value="Mauricio Ruffy vs Michael Chandler">Mauricio Ruffy vs Michael Chandler</option>
+            <option value="Bo Nickal vs Kyle Daukaus">Bo Nickal vs Kyle Daukaus</option>
+            <option value="Diego Lopes vs Steve Garcia">Diego Lopes vs Steve Garcia</option>
+          </select>
+          <p class="field-error" id="fight-error" hidden></p>
+        </div>
+        <div class="poll-field" id="fighter-group">
+          <label for="favorite-fighter">Who was your favorite fighter?</label>
+          <select id="favorite-fighter" name="favoriteFighter" required aria-describedby="fighter-error">
+            <option value="">Select a fighter…</option>
+            <option value="Ilia Topuria">Ilia Topuria</option>
+            <option value="Justin Gaethje">Justin Gaethje</option>
+            <option value="Alex Pereira">Alex Pereira</option>
+            <option value="Ciryl Gane">Ciryl Gane</option>
+            <option value="Sean O’Malley">Sean O’Malley</option>
+            <option value="Aiemann Zahabi">Aiemann Zahabi</option>
+            <option value="Josh Hokit">Josh Hokit</option>
+            <option value="Derrick Lewis">Derrick Lewis</option>
+            <option value="Mauricio Ruffy">Mauricio Ruffy</option>
+            <option value="Michael Chandler">Michael Chandler</option>
+            <option value="Bo Nickal">Bo Nickal</option>
+            <option value="Kyle Daukaus">Kyle Daukaus</option>
+            <option value="Diego Lopes">Diego Lopes</option>
+            <option value="Steve Garcia">Steve Garcia</option>
+          </select>
+          <p class="field-error" id="fighter-error" hidden></p>
+        </div>
+        <div class="poll-field" id="moment-group">
+          <label for="favorite-moment">Favorite moment of the night?</label>
+          <select id="favorite-moment" name="favoriteMoment" required aria-describedby="moment-error">
+            <option value="">Select a moment…</option>
+            <option value="The main event finish">The main event finish</option>
+            <option value="A championship fight">A championship fight</option>
+            <option value="A fighter walkout">A fighter walkout</option>
+            <option value="The stage and atmosphere">The stage and atmosphere</option>
+            <option value="Another moment">Another moment</option>
+          </select>
+          <p class="field-error" id="moment-error" hidden></p>
+        </div>
+        <div class="poll-field" id="thoughts-group">
+          <label for="event-thoughts">Overall thoughts on the event?</label>
+          <textarea id="event-thoughts" name="thoughts" rows="4" minlength="10" maxlength="1000" placeholder="Start typing here…" required aria-describedby="thoughts-hint thoughts-error"></textarea>
+          <span class="field-hint" id="thoughts-hint">Use 10–1,000 characters. Please leave out personal information.</span>
+          <p class="field-error" id="thoughts-error" hidden></p>
+        </div>
+        <fieldset class="poll-field" id="rating-group">
+          <legend>How would you rate the event concept?</legend>
+          <div class="rating-options">
+            <label><input type="radio" name="rating" value="1" required aria-describedby="rating-hint rating-error"> 1</label>
+            <label><input type="radio" name="rating" value="2" required aria-describedby="rating-hint rating-error"> 2</label>
+            <label><input type="radio" name="rating" value="3" required aria-describedby="rating-hint rating-error"> 3</label>
+            <label><input type="radio" name="rating" value="4" required aria-describedby="rating-hint rating-error"> 4</label>
+            <label><input type="radio" name="rating" value="5" required aria-describedby="rating-hint rating-error"> 5</label>
+          </div>
+          <span class="field-hint" id="rating-hint">1 = Poor, 5 = Excellent</span>
+          <p class="field-error" id="rating-error" hidden></p>
+        </fieldset>
+        <div class="poll-field consent-field" id="consent-group">
+          <label for="poll-consent"><input id="poll-consent" name="consent" type="checkbox" required aria-describedby="consent-error"> I agree to save or submit these poll answers as described above.</label>
+          <p class="field-error" id="consent-error" hidden></p>
+        </div>
+        <button type="submit" id="poll-submit" disabled>Submit</button>
+        <p id="poll-status" role="status" aria-live="polite" tabindex="-1"></p>
+      </form>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-left">© Shubham Patel</div>
+    <div class="footer-center" aria-label="UFC social links">
+      <a href="https://www.instagram.com/ufc/" target="_blank" rel="noopener noreferrer" aria-label="UFC Instagram"><span class="social-badge round" aria-hidden="true">IG</span></a>
+      <a href="https://x.com/UFC" target="_blank" rel="noopener noreferrer" aria-label="UFC X"><span class="social-badge round" aria-hidden="true">X</span></a>
+      <a class="ufc-link" href="https://www.ufc.com/" target="_blank" rel="noopener noreferrer">UFC Official Website</a>
+      <a href="https://www.youtube.com/@ufc" target="_blank" rel="noopener noreferrer" aria-label="UFC YouTube"><span class="social-badge video" aria-hidden="true">YT</span></a>
+      <a href="https://www.facebook.com/UFC" target="_blank" rel="noopener noreferrer" aria-label="UFC Facebook"><span class="social-badge" aria-hidden="true">f</span></a>
+    </div>
+    <p class="project-note">Student concept website. Event details, records, and results are part of the class project.</p>
+  </footer>
+</body>
+</html>

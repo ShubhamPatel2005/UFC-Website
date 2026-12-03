@@ -1,0 +1,194 @@
+/* Shared additions for the complete five-page website.
+   The existing styles.css and fight-filter styles remain reusable. */
+body { min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; min-width: 0; }
+[hidden] { display: none !important; }
+.site-header > .brand-link { flex: 0 0 185px; }
+.logo-sprite {
+  display: block;
+  width: 185px;
+  height: 90px;
+  background: url("assets/fighter-roster.webp") 0 0 / 975px 735px no-repeat;
+}
+.site-footer {
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  min-height: 130px;
+  padding: 20px 3%;
+  background: #202020;
+  font-size: 1rem;
+}
+.footer-center { max-width: 100%; gap: 10px; }
+.ufc-link { min-height: 44px; padding: 8px 4px; }
+.project-note {
+  grid-column: 1 / -1;
+  margin: 0;
+  text-align: center;
+  font: 0.8125rem/1.5 Arial, Helvetica, sans-serif;
+  color: #ddd;
+}
+
+/* New pages use a normal-flow header so content never sits behind navigation. */
+.content-page { background: #202020; }
+.content-page .site-header {
+  position: relative;
+  align-items: center;
+  padding: 8px 3%;
+  background: #202020;
+}
+.content-page .main-nav { padding-top: 0; }
+.content-page main { width: 100%; max-width: 1500px; margin: 0 auto; }
+
+/* Fighter cards are real text. Only the portrait region uses the supplied
+   reference as a CSS sprite; no labels or controls are baked into the cards. */
+.fighter-roster {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 28px 8px;
+  padding: 22px 2% 40px;
+}
+.roster-card { min-width: 0; text-align: center; }
+.roster-photo {
+  width: 124px;
+  height: 176px;
+  margin: 0 auto 12px;
+  background-image: url("assets/fighter-roster.webp");
+  background-size: 975px 735px;
+  background-repeat: no-repeat;
+}
+.roster-card h2,
+.roster-card p {
+  margin: 0;
+  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  font-size: clamp(1rem, 1.45vw, 1.1875rem);
+  font-weight: normal;
+  line-height: 1.35;
+}
+
+/* Scenic portions of the supplied stage and poll references are displayed
+   as responsive backgrounds. Live navigation is rendered separately above.
+   These crop coordinates exclude the original screenshot navigation/forms. */
+.stage-visual {
+  width: 96%;
+  margin: 4px auto 28px;
+  aspect-ratio: 960 / 218;
+  background: #111 url("assets/stage-reference.webp") 59.2593% 29.8211% / 102.8125% auto no-repeat;
+}
+.poll-visual {
+  width: 96%;
+  margin: 4px auto 0;
+  aspect-ratio: 914 / 226;
+  background: #111 url("assets/poll-reference.webp") 4.2254% 16.2521% / 107.7681% auto no-repeat;
+}
+.stage-details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: clamp(20px, 7vw, 100px);
+  padding: 0 4% 36px;
+}
+.stage-card { min-width: 0; display: flex; flex-direction: column; }
+.stage-card h2 {
+  margin: 0 0 8px;
+  text-align: center;
+  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  font-size: 1.25rem;
+  font-weight: normal;
+}
+.stage-card-body {
+  flex: 1;
+  padding: 18px;
+  border-radius: 16px;
+  background: #ddd;
+  color: #111;
+}
+.stage-card-body p { margin: 0; font-size: 1rem; line-height: 1.65; }
+
+/* Poll controls keep the prototype's gray panels and red submit button,
+   with explicit labels, comfortable touch areas, and inline error feedback. */
+.poll-wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px 24px; }
+.poll-wrap h1 {
+  margin: 10px 0;
+  text-align: center;
+  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  font-size: clamp(1.75rem, 4.5vw, 3rem);
+  font-weight: normal;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+#poll-intro { text-align: center; margin: 12px 0; }
+.form-note { color: #eee; font-size: 0.9375rem; }
+.poll-field {
+  min-width: 0;
+  margin: 0 0 12px;
+  padding: 12px;
+  border: 0;
+  background: #666;
+  color: #fff;
+}
+.poll-field > label,
+.poll-field legend { display: block; margin-bottom: 8px; font-size: 1.0625rem; font-weight: bold; }
+.poll-field legend { float: left; width: 100%; padding: 0; }
+.rating-options { clear: both; display: flex; flex-wrap: wrap; gap: 12px; }
+.poll-field select,
+.poll-field textarea {
+  display: block;
+  width: min(100%, 800px);
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 2px solid transparent;
+  border-radius: 2px;
+  background: #eee;
+  color: #111;
+  font: 1rem/1.4 Arial, Helvetica, sans-serif;
+}
+.poll-field textarea { min-height: 120px; resize: vertical; }
+.poll-field textarea::placeholder { color: #555; opacity: 1; }
+.poll-field input { accent-color: #b50000; }
+.rating-options label { display: flex; align-items: center; gap: 8px; min-width: 52px; min-height: 44px; cursor: pointer; }
+.consent-field label { display: flex; align-items: center; gap: 12px; min-height: 44px; margin: 0; font-size: 1rem; }
+.poll-field input[type="radio"],
+.poll-field input[type="checkbox"] { width: 20px; height: 20px; flex-shrink: 0; }
+.poll-field :focus-visible { outline: 3px solid #ffd400; outline-offset: 3px; }
+.field-hint { display: block; clear: both; margin-top: 8px; font-size: 0.875rem; }
+.field-error { margin: 8px 0 0; font-weight: bold; }
+.field-error::before { content: "Please check: "; }
+[aria-invalid="true"] { border-color: #990000 !important; }
+#poll-submit {
+  min-width: 120px;
+  min-height: 48px;
+  padding: 10px 22px;
+  border: 0;
+  border-radius: 12px;
+  background: #bd0000;
+  color: #fff;
+  font: bold 1.125rem/1.4 Arial, Helvetica, sans-serif;
+  cursor: pointer;
+}
+#poll-submit:hover { background: #970000; }
+#poll-submit:disabled { opacity: 0.65; cursor: wait; }
+#poll-status { min-height: 1.5em; margin: 12px 0 0; }
+
+@media (max-width: 1050px) {
+  .main-nav { gap: 6px; }
+  .stage-details { gap: 24px; }
+}
+@media (max-width: 959px) {
+  .fighter-roster { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .site-header > .brand-link { flex: 0 0 auto; }
+  .site-footer { grid-template-columns: minmax(0, 1fr); }
+  .stage-details { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .stage-card-body { padding: 18px; }
+}
+@media (max-width: 600px) {
+  .fighter-roster { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 6px; }
+  .roster-card h2, .roster-card p { font-size: 1rem; }
+  .content-page .site-header { padding: 8px 12px 16px; }
+  .poll-wrap { padding: 0 12px 24px; }
+  .stage-visual, .poll-visual { width: 100%; }
+  .poll-field { padding: 12px; }
+}
+@media (max-width: 299px) {
+  .fighter-roster { grid-template-columns: minmax(0, 1fr); }
+}
