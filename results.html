@@ -7,6 +7,8 @@
   <title>UFC 250 Freedom | Fight Results</title>
   <meta name="description" content="View UFC 250 Freedom matchups, weight classes, and fight results.">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="fight-filter.css">
+  <script src="fight-filter.js" defer></script>
 
 </head>
 
@@ -33,14 +35,28 @@
         alt="Justin Gaethje and Ilia Topuria with the White House and UFC 250 Freedom branding">
     </section>
 
-    <section class="results-table" aria-label="Fight results">
+    <section class="fight-filter" aria-labelledby="filter-heading" hidden>
+      <h2 id="filter-heading">Find fight results</h2>
+      <label for="weight-filter">Weight class</label>
+      <select id="weight-filter" aria-controls="fight-results">
+        <option value="all">All weight classes</option>
+        <option value="bantamweight">Bantamweight</option>
+        <option value="featherweight">Featherweight</option>
+        <option value="lightweight">Lightweight</option>
+        <option value="middleweight">Middleweight</option>
+        <option value="heavyweight">Heavyweight</option>
+      </select>
+      <p id="filter-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="fight-results" class="results-table" aria-label="Fight results">
       <div class="results-heading">
         <div>Fighters</div>
         <div>Weight Class</div>
         <div>Result</div>
       </div>
 
-      <div class="fight-row">
+      <div class="fight-row" data-weight="lightweight">
         <div class="fighters-cell">
           <div class="fighter">
             <div class="fighter-photo">
@@ -64,7 +80,7 @@
         <div class="result-cell"><span class="mobile-label">Result</span>Justin Gaethje via KO/TKO Round 4</div>
       </div>
 
-      <div class="fight-row">
+      <div class="fight-row" data-weight="heavyweight">
         <div class="fighters-cell">
           <div class="fighter">
             <div class="fighter-photo">
@@ -88,7 +104,7 @@
         <div class="result-cell"><span class="mobile-label">Result</span>Ciryl Gane via KO/TKO Round 2</div>
       </div>
 
-      <div class="fight-row">
+      <div class="fight-row" data-weight="bantamweight">
         <div class="fighters-cell">
           <div class="fighter">
             <div class="fighter-photo">
@@ -109,7 +125,7 @@
         <div class="result-cell"><span class="mobile-label">Result</span>Sean O’Malley via KO/TKO Round 2</div>
       </div>
 
-      <div class="fight-row">
+      <div class="fight-row" data-weight="heavyweight">
         <div class="fighters-cell">
           <div class="fighter">
             <div class="fighter-photo">
@@ -130,7 +146,7 @@
         <div class="result-cell"><span class="mobile-label">Result</span>Josh Hokit via KO/TKO Round 2</div>
       </div>
 
-      <div class="fight-row">
+      <div class="fight-row" data-weight="lightweight">
         <div class="fighters-cell">
           <div class="fighter">
             <div class="fighter-photo">
@@ -151,7 +167,7 @@
         <div class="result-cell"><span class="mobile-label">Result</span>Mauricio Ruffy via KO/TKO Round 1</div>
       </div>
 
-      <div class="fight-row">
+      <div class="fight-row" data-weight="middleweight">
         <div class="fighters-cell">
           <div class="fighter">
             <div class="fighter-photo">
@@ -172,7 +188,7 @@
         <div class="result-cell"><span class="mobile-label">Result</span>Bo Nickal via KO/TKO Round 1</div>
       </div>
 
-      <div class="fight-row">
+      <div class="fight-row" data-weight="featherweight">
         <div class="fighters-cell">
           <div class="fighter">
             <div class="fighter-photo">

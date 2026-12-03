@@ -1,0 +1,24 @@
+/* These rules affect only the new filter and hidden fight rows. */
+.fight-filter {
+  background: #202020;
+  color: #fff;
+  padding: 24px clamp(16px, 4vw, 48px);
+  font-family: Arial, Helvetica, sans-serif;
+}
+.fight-filter h2 { margin: 0 0 12px; font-size: 1.5rem; }
+.fight-filter label { display: block; margin-bottom: 8px; font-weight: bold; }
+.fight-filter select {
+  width: 100%;
+  max-width: 360px;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 2px solid #bbb;
+  border-radius: 4px;
+  background: #fff;
+  color: #111;
+  font: inherit;
+}
+.fight-filter select:focus-visible { outline: 3px solid #ffd400; outline-offset: 3px; }
+.fight-filter p { margin: 12px 0 0; }
+/* Explicitly override the display:grid rule on fight rows. */
+.fight-row[hidden], .fight-filter[hidden] { display: none; }
